@@ -6,22 +6,25 @@ import { S3TargetSchema } from "./s3target.schema.js";
 export const TranscoderThreeFilterSchema = z.object({
     '@type': z.literal('TranscoderThreeFilter')
         .describe('Type of the Transcoder THREE output filter'),
-    crop: z.object({
-        w: z.number().min(16).max(16384)
-            .describe('Width of the crop in pixels'),
-        h: z.number().min(16).max(16384)
-            .describe('Height of the crop in pixels'),
-        x: z.number().min(0).max(16384)
-            .describe('X position of the crop in pixels'),
-        y: z.number().min(0).max(16384)
-            .describe('Y position of the crop in pixels'),
-    }).optional(),
-    scale: z.object({
-        w: z.number().min(16).max(16384)
-            .describe('Width of the resize in pixels'),
-        h: z.number().min(16).max(16384)
-            .describe('Height of the resize in pixels'),
-    }).optional(),
+    // Parameters follow CanvasRenderingContext2D.drawImage(): the source
+    // rectangle (sx, sy, sWidth, sHeight) is cropped from the input and
+    // scaled into the destination rectangle (dx, dy, dWidth, dHeight).
+    sx: z.number().int().min(0).max(16384).optional()
+        .describe('X offset of the source crop in pixels, default 0'),
+    sy: z.number().int().min(0).max(16384).optional()
+        .describe('Y offset of the source crop in pixels, default 0'),
+    sWidth: z.number().int().min(2).max(16384)
+        .describe('Width of the source crop in pixels'),
+    sHeight: z.number().int().min(2).max(16384)
+        .describe('Height of the source crop in pixels'),
+    dx: z.number().int().min(0).max(16384).optional()
+        .describe('X offset of the destination in pixels, default 0'),
+    dy: z.number().int().min(0).max(16384).optional()
+        .describe('Y offset of the destination in pixels, default 0'),
+    dWidth: z.number().int().min(2).max(16384)
+        .describe('Width of the destination in pixels'),
+    dHeight: z.number().int().min(2).max(16384)
+        .describe('Height of the destination in pixels'),
 }).register(transcoderThreeRegistry, {
     id: 'TranscoderThreeFilterSchema',
     description: 'Filter to apply to the output',
@@ -38,7 +41,7 @@ export const TranscoderThreeImageOutputSchema = z.object({
         .describe('Width of the output image in pixels'),
     height: z.number().min(16).max(16384)
         .describe('Height of the output image in pixels'),
-    filter: z.array(TranscoderThreeFilterSchema).min(1).max(16)
+    filters: z.array(TranscoderThreeFilterSchema).max(16)
         .describe('Array of filters to apply to the output image'),
 }).register(transcoderThreeRegistry, {
     id: 'TranscoderThreeImageOutputSchema',
@@ -64,7 +67,7 @@ export const TranscoderThreeVideoOutputSchema = z.object({
         .describe('Height of the output video in pixels'),
     frame_rate: z.number().min(1).max(240)
         .describe('Frame rate of the output video in frames per second'),
-    filter: z.array(TranscoderThreeFilterSchema).min(0).max(16).optional()
+    filters: z.array(TranscoderThreeFilterSchema).min(0).max(16).optional()
         .describe('Array of filters to apply to the output video'),
 }).register(transcoderThreeRegistry, {
     id: 'TranscoderThreeVideoOutputSchema',

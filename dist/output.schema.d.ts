@@ -1,16 +1,14 @@
 import * as z from "zod";
 export declare const TranscoderThreeFilterSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"TranscoderThreeFilter">;
-    crop: z.ZodOptional<z.ZodObject<{
-        w: z.ZodNumber;
-        h: z.ZodNumber;
-        x: z.ZodNumber;
-        y: z.ZodNumber;
-    }, z.core.$strip>>;
-    scale: z.ZodOptional<z.ZodObject<{
-        w: z.ZodNumber;
-        h: z.ZodNumber;
-    }, z.core.$strip>>;
+    sx: z.ZodOptional<z.ZodNumber>;
+    sy: z.ZodOptional<z.ZodNumber>;
+    sWidth: z.ZodNumber;
+    sHeight: z.ZodNumber;
+    dx: z.ZodOptional<z.ZodNumber>;
+    dy: z.ZodOptional<z.ZodNumber>;
+    dWidth: z.ZodNumber;
+    dHeight: z.ZodNumber;
 }, z.core.$strip>;
 export type TranscoderThreeFilter = z.infer<typeof TranscoderThreeFilterSchema>;
 export declare const TranscoderThreeImageOutputSchema: z.ZodObject<{
@@ -31,18 +29,16 @@ export declare const TranscoderThreeImageOutputSchema: z.ZodObject<{
     }>;
     width: z.ZodNumber;
     height: z.ZodNumber;
-    filter: z.ZodArray<z.ZodObject<{
+    filters: z.ZodArray<z.ZodObject<{
         '@type': z.ZodLiteral<"TranscoderThreeFilter">;
-        crop: z.ZodOptional<z.ZodObject<{
-            w: z.ZodNumber;
-            h: z.ZodNumber;
-            x: z.ZodNumber;
-            y: z.ZodNumber;
-        }, z.core.$strip>>;
-        scale: z.ZodOptional<z.ZodObject<{
-            w: z.ZodNumber;
-            h: z.ZodNumber;
-        }, z.core.$strip>>;
+        sx: z.ZodOptional<z.ZodNumber>;
+        sy: z.ZodOptional<z.ZodNumber>;
+        sWidth: z.ZodNumber;
+        sHeight: z.ZodNumber;
+        dx: z.ZodOptional<z.ZodNumber>;
+        dy: z.ZodOptional<z.ZodNumber>;
+        dWidth: z.ZodNumber;
+        dHeight: z.ZodNumber;
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export type TranscoderThreeImageOutput = z.infer<typeof TranscoderThreeImageOutputSchema>;
@@ -69,18 +65,16 @@ export declare const TranscoderThreeVideoOutputSchema: z.ZodObject<{
     width: z.ZodNumber;
     height: z.ZodNumber;
     frame_rate: z.ZodNumber;
-    filter: z.ZodOptional<z.ZodArray<z.ZodObject<{
+    filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
         '@type': z.ZodLiteral<"TranscoderThreeFilter">;
-        crop: z.ZodOptional<z.ZodObject<{
-            w: z.ZodNumber;
-            h: z.ZodNumber;
-            x: z.ZodNumber;
-            y: z.ZodNumber;
-        }, z.core.$strip>>;
-        scale: z.ZodOptional<z.ZodObject<{
-            w: z.ZodNumber;
-            h: z.ZodNumber;
-        }, z.core.$strip>>;
+        sx: z.ZodOptional<z.ZodNumber>;
+        sy: z.ZodOptional<z.ZodNumber>;
+        sWidth: z.ZodNumber;
+        sHeight: z.ZodNumber;
+        dx: z.ZodOptional<z.ZodNumber>;
+        dy: z.ZodOptional<z.ZodNumber>;
+        dWidth: z.ZodNumber;
+        dHeight: z.ZodNumber;
     }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type TranscoderThreeVideoOutput = z.infer<typeof TranscoderThreeVideoOutputSchema>;
