@@ -1,6 +1,6 @@
 {
 	"name": "@dsbunny/transcoder-three-schema",
-	"version": "3.0.3",
+	"version": "4.0.4",
 	"description": "Schema for the Transcoder THREE production transcoding service",
 	"type": "module",
 	"main": "dist/index.js",

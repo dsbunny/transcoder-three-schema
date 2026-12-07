@@ -1,7 +1,7 @@
 import * as z from 'zod';
 export declare const TranscodeProgressSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"TranscodeProgress">;
-    lengthComputable: z.ZodBoolean;
+    length_computable: z.ZodBoolean;
     loaded: z.ZodNumber;
     total: z.ZodNullable<z.ZodNumber>;
 }, z.core.$strip>;

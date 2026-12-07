@@ -6,7 +6,7 @@ import { transcoderThreeRegistry } from './registry.js';
 export const TranscodeProgressSchema = z.object({
         '@type': z.literal('TranscodeProgress')
                 .describe('Type of the Transcoder THREE transcode progress'),
-        lengthComputable: z.boolean()
+        length_computable: z.boolean()
                 .describe('Indicates whether the total size of the task is known'),
         loaded: z.number()
                 .describe('The amount of work completed so far (e.g., bytes transcoded)'),

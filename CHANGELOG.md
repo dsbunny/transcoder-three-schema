@@ -1,4 +1,12 @@
 # Changelog
+## v4.0.4
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+- Add `/api/v1/ping` endpoint for connection testing.
+- Add support for _KTX2_ ingestion.
+- Clamp output parameters to encoder safe values.
+- Flatten transcoder filter parameters to enable crop & scale.
+
 ## v3.0.3
 - Add `@type` fields to all schemas to enable discovery.
 

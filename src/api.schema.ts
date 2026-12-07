@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from "zod";
 import { transcoderThreeRegistry } from './registry.js';
@@ -121,10 +128,6 @@ export const CreateTranscodeImageBodySchema = z.object({
 	description: 'Create Transcoder THREE image job request schema',
 });
 export type CreateTranscodeImageBody = z.infer<typeof CreateTranscodeImageBodySchema>;
-/** @deprecated Use CreateTranscodeImageBodySchema. */
-export const CreateTranscodeImageRequestSchema = CreateTranscodeImageBodySchema;
-/** @deprecated Use CreateTranscodeImageBody. */
-export type CreateTranscodeImageRequest = CreateTranscodeImageBody;
 export const CreateTranscodeVideoBodySchema = z.object({
 	'@type': z.literal('CreateTranscodeVideoRequest')
 		.describe('Type of the Create Transcoder THREE video job request object.'),
@@ -134,10 +137,6 @@ export const CreateTranscodeVideoBodySchema = z.object({
 	description: 'Create Transcoder THREE video job request schema',
 });
 export type CreateTranscodeVideoBody = z.infer<typeof CreateTranscodeVideoBodySchema>;
-/** @deprecated Use CreateTranscodeVideoBodySchema. */
-export const CreateTranscodeVideoRequestSchema = CreateTranscodeVideoBodySchema;
-/** @deprecated Use CreateTranscodeVideoBody. */
-export type CreateTranscodeVideoRequest = CreateTranscodeVideoBody;
 
 export const CreateTranscodeResponseSchema = TranscodeResponseSchema.extend({
 	'@type': z.literal('CreateTranscodeResponse')
@@ -171,7 +170,9 @@ export const TranscoderThreeResponseSchema = z.union([
 export type TranscoderThreeResponse = z.infer<typeof TranscoderThreeResponseSchema>;
 // #endregion
 
-export const GetJobStatusQuerySchema = z.object({ id: z.array(z.string()).optional() }).register(transcoderThreeRegistry, {
+export const GetJobStatusQuerySchema = z.object({
+	job_id: z.array(z.string()).optional(),
+}).register(transcoderThreeRegistry, {
 	id: 'GetJobStatusQuerySchema',
 	description: 'GetJobStatusQuery schema',
 });

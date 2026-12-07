@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 import * as z from "zod";
 import { transcoderThreeRegistry } from './registry.js';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
@@ -99,8 +106,6 @@ export const CreateTranscodeImageBodySchema = z.object({
     id: 'CreateTranscodeImageRequestSchema',
     description: 'Create Transcoder THREE image job request schema',
 });
-/** @deprecated Use CreateTranscodeImageBodySchema. */
-export const CreateTranscodeImageRequestSchema = CreateTranscodeImageBodySchema;
 export const CreateTranscodeVideoBodySchema = z.object({
     '@type': z.literal('CreateTranscodeVideoRequest')
         .describe('Type of the Create Transcoder THREE video job request object.'),
@@ -109,8 +114,6 @@ export const CreateTranscodeVideoBodySchema = z.object({
     id: 'CreateTranscodeVideoRequestSchema',
     description: 'Create Transcoder THREE video job request schema',
 });
-/** @deprecated Use CreateTranscodeVideoBodySchema. */
-export const CreateTranscodeVideoRequestSchema = CreateTranscodeVideoBodySchema;
 export const CreateTranscodeResponseSchema = TranscodeResponseSchema.extend({
     '@type': z.literal('CreateTranscodeResponse')
         .describe('Type of the Create Transcoder THREE job response object.'),
@@ -137,7 +140,9 @@ export const TranscoderThreeResponseSchema = z.union([
     description: 'Transcoder THREE job response schema',
 });
 // #endregion
-export const GetJobStatusQuerySchema = z.object({ id: z.array(z.string()).optional() }).register(transcoderThreeRegistry, {
+export const GetJobStatusQuerySchema = z.object({
+    job_id: z.array(z.string()).optional(),
+}).register(transcoderThreeRegistry, {
     id: 'GetJobStatusQuerySchema',
     description: 'GetJobStatusQuery schema',
 });
