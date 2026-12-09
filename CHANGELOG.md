@@ -1,4 +1,8 @@
 # Changelog
+## v5.0.5
+- Add optional multipart creation and HeadObject URLs to output targets.
+- Rename output target `url` to `put_object_url` (breaking change).
+
 ## v4.0.4
 - Convert query and path parameters to follow snake_case.
 - Remove deprecated schemas.

@@ -2,6 +2,7 @@
 import * as z from "zod";
 import { transcoderThreeRegistry } from './registry.js';
 import { S3URISchema } from '@dsbunny/net-schema';
+import { S3PartSchema } from '@dsbunny/metadata-schema';
 export const TranscoderThreeInputSchema = z.object({
     '@type': z.literal('TranscoderThreeInput')
         .describe('Type of the Transcoder THREE job input'),
@@ -13,8 +14,8 @@ export const TranscoderThreeInputSchema = z.object({
         .describe('S3 URI of the file to transcode'),
     s3_etag: z.string().min(2).max(2048)
         .describe('S3 ETag of the file to transcode'),
-    s3_parts: z.array(z.number().max(5368709120)).min(1).max(10000) // 5GB per part
-        .describe('Array of S3 part numbers'),
+    s3_parts: z.array(S3PartSchema).min(1).max(10000)
+        .describe('Array of S3 parts'),
     s3_filename: z.string().min(1).max(255)
         .describe('Name of the file to transcode'),
     content_type: z.string().min(5).max(255)
