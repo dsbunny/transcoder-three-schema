@@ -4,10 +4,6 @@ export declare const TranscoderThreePingResponseSchema: z.ZodObject<{
     timestamp: z.ZodISODateTime;
 }, z.core.$strip>;
 export type TranscoderThreePingResponse = z.infer<typeof TranscoderThreePingResponseSchema>;
-export declare const GetJobStatusRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetJobStatusRequest">;
-}, z.core.$strip>>;
-export type GetJobStatusRequest = z.infer<typeof GetJobStatusRequestSchema>;
 export declare const GetJobStatusErrorResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetJobStatusErrorResponse">;
     job_id: z.ZodUUID;
@@ -252,9 +248,7 @@ export declare const CreateTranscodeResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateTranscodeResponse">;
 }, z.core.$strip>;
 export type CreateTranscodeResponse = z.infer<typeof CreateTranscodeResponseSchema>;
-export declare const TranscoderThreeRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetJobStatusRequest">;
-}, z.core.$strip>>, z.ZodObject<{
+export declare const TranscoderThreeBodySchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"CreateTranscodeImageRequest">;
     image_request: z.ZodObject<{
         reference_id: z.ZodString;
@@ -372,7 +366,7 @@ export declare const TranscoderThreeRequestSchema: z.ZodUnion<readonly [z.ZodOpt
         }, z.core.$strip>;
     }, z.core.$strip>;
 }, z.core.$strip>]>;
-export type TranscoderThreeRequest = z.infer<typeof TranscoderThreeRequestSchema>;
+export type TranscoderThreeBody = z.infer<typeof TranscoderThreeBodySchema>;
 export declare const TranscoderThreeResponseSchema: z.ZodUnion<readonly [z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"GetJobStatusErrorResponse">;
     job_id: z.ZodUUID;

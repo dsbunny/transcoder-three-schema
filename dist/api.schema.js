@@ -22,13 +22,6 @@ export const TranscoderThreePingResponseSchema = z.object({
     description: 'Transcoder Three ping response schema',
 });
 // #region Transcoder THREE
-export const GetJobStatusRequestSchema = z.object({
-    '@type': z.literal('GetJobStatusRequest')
-        .describe('Type of the Get Transcoder THREE Job Status request object.')
-}).optional().register(transcoderThreeRegistry, {
-    id: 'GetJobStatusRequestSchema',
-    description: 'Get Transcoder THREE Job Status request schema',
-});
 export const GetJobStatusErrorResponseSchema = z.object({
     '@type': z.literal('GetJobStatusErrorResponse')
         .describe('Type of the Get Transcoder THREE Job Status error response object.'),
@@ -123,12 +116,11 @@ export const CreateTranscodeResponseSchema = TranscodeResponseSchema.extend({
 });
 // #endregion
 // #region API
-export const TranscoderThreeRequestSchema = z.union([
-    GetJobStatusRequestSchema,
+export const TranscoderThreeBodySchema = z.union([
     CreateTranscodeImageBodySchema,
     CreateTranscodeVideoBodySchema,
 ]).register(transcoderThreeRegistry, {
-    id: 'TranscoderThreeRequestSchema',
+    id: 'TranscoderThreeBodySchema',
     description: 'Transcoder THREE job request schema',
 });
 export const TranscoderThreeResponseSchema = z.union([

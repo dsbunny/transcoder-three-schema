@@ -29,15 +29,6 @@ export const TranscoderThreePingResponseSchema = z.object({
 export type TranscoderThreePingResponse = z.infer<typeof TranscoderThreePingResponseSchema>;
 
 // #region Transcoder THREE
-export const GetJobStatusRequestSchema = z.object({
-	'@type': z.literal('GetJobStatusRequest')
-		.describe('Type of the Get Transcoder THREE Job Status request object.')
-}).optional().register(transcoderThreeRegistry, {
-	id: 'GetJobStatusRequestSchema',
-	description: 'Get Transcoder THREE Job Status request schema',
-});
-export type GetJobStatusRequest = z.infer<typeof GetJobStatusRequestSchema>;
-
 export const GetJobStatusErrorResponseSchema = z.object({
 	'@type': z.literal('GetJobStatusErrorResponse')
 		.describe('Type of the Get Transcoder THREE Job Status error response object.'),
@@ -149,15 +140,14 @@ export type CreateTranscodeResponse = z.infer<typeof CreateTranscodeResponseSche
 // #endregion
 
 // #region API
-export const TranscoderThreeRequestSchema = z.union([
-	GetJobStatusRequestSchema,
+export const TranscoderThreeBodySchema = z.union([
 	CreateTranscodeImageBodySchema,
 	CreateTranscodeVideoBodySchema,
 ]).register(transcoderThreeRegistry, {
-	id: 'TranscoderThreeRequestSchema',
+	id: 'TranscoderThreeBodySchema',
 	description: 'Transcoder THREE job request schema',
 });
-export type TranscoderThreeRequest = z.infer<typeof TranscoderThreeRequestSchema>;
+export type TranscoderThreeBody = z.infer<typeof TranscoderThreeBodySchema>;
 
 export const TranscoderThreeResponseSchema = z.union([
 	z.array(GetJobStatusResponseSchema),
